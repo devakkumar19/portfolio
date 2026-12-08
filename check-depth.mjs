@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({headless:true});
+const page = await browser.newPage({viewport:{width:1440,height:900}});
+await page.goto('http://127.0.0.1:5173',{waitUntil:'networkidle'});
+await page.waitForTimeout(12000);
+await page.locator('.browser-fullscreen').click(); await page.waitForTimeout(2400);
+const main=page.locator('.monitor-overlay main');
+await main.evaluate(el=>el.scrollTo({top:1200,behavior:'auto'}));
+await page.waitForTimeout(500);
+const state=await page.locator('.monitor-overlay .project-card').first().evaluate(el=>({transform:getComputedStyle(el).transform,opacity:getComputedStyle(el).opacity,cardCount:document.querySelectorAll('.monitor-overlay .project-card').length}));
+console.log(JSON.stringify(state,null,2));
+await page.screenshot({path:'audit-3d-scroll.png'});
+await browser.close();

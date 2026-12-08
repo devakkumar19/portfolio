@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+page.on('pageerror', error => errors.push(error.message));
+await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
+await page.waitForTimeout(12000);
+const fullscreen = page.locator('.browser-fullscreen');
+const visible = await fullscreen.isVisible().catch(() => false);
+if (visible) await fullscreen.click().catch(() => undefined);
+await page.waitForTimeout(2500);
+console.log(JSON.stringify({ visible, overlay: await page.locator('.monitor-overlay').count(), fullscreenIcon: await fullscreen.count(), navActions: await page.locator('.nav-actions').count(), errors }, null, 2));
+await page.screenshot({ path: 'audit-camera-fixed.png' });
+await browser.close();

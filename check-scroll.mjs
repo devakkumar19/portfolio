@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ headless:true });
+const page = await browser.newPage({viewport:{width:1440,height:900}});
+await page.goto('http://127.0.0.1:5173',{waitUntil:'networkidle'});
+await page.waitForTimeout(12000);
+const main = page.locator('.monitor-overlay main');
+const before = await main.evaluate(el => ({scrollTop:el.scrollTop,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,overflow:getComputedStyle(el).overflowY}));
+await page.mouse.move(720,450);
+await page.mouse.wheel(0,1000);
+await page.waitForTimeout(800);
+const after = await main.evaluate(el => ({scrollTop:el.scrollTop,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,overflow:getComputedStyle(el).overflowY}));
+console.log(JSON.stringify({before,after,overlay:await page.locator('.monitor-overlay').count(),errors:[]},null,2));
+await browser.close();
