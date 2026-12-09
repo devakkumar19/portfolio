@@ -450,7 +450,7 @@ function App() {
             <section className="about section" id="about">
               <div className="section-index cinema-reveal"><span>02</span><p>ABOUT THE DEVELOPER</p></div>
               <div className="about-grid">
-                <div className="about-visual cinema-reveal"><div className="profile-orb"><span>DS</span><i /><i /><i /></div><p>DEV / 001</p></div>
+                <div className="about-visual cinema-reveal"><div className="profile-orb"><div className="profile-glow" aria-hidden="true" /><img className="profile-photo" src={personal.photo} alt={`${personal.name}, ${personal.role}`} /><i /><i /><i /></div><p>DEV / 001</p></div>
                 <div className="about-copy cinema-reveal"><p className="lead">I build with structure, studying how scalable systems behave beneath the surface.</p><p>I am a B.Tech Information Technology student focused on Java, backend architecture, clean code, SQL optimization, and REST API design.</p><p>My approach combines object-oriented programming, separation of responsibilities, and careful validation to turn real requirements into maintainable applications.</p><dl><div><dt>EDUCATION</dt><dd>{education.degree}</dd></div><div><dt>INSTITUTE</dt><dd>{education.school}</dd></div><div><dt>PERIOD</dt><dd>{education.years}</dd></div><div><dt>CGPA</dt><dd>{education.cgpa}</dd></div></dl></div>
               </div>
             </section>

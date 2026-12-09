@@ -1,7 +1,10 @@
+import profilePhoto from './assets/hero.png'
+
 export const personal = {
   name: 'Devakkumar S N',
   role: 'Aspiring Java Backend Developer',
   intro: 'Building scalable, secure, and production-ready backend systems with Java & Spring Boot.',
+  photo: profilePhoto,
   email: 'devakkumarsn@email.com',
   phone: '+91 8610266479',
   location: 'Tamil Nadu, India',
